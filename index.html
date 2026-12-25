@@ -279,6 +279,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke isi</a>
@@ -423,7 +425,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <h3>Tentang</h3>
       <p>Teks: <strong>Alkitab Yang Terbuka (AYT)</strong> © 2018–2022 Yayasan Lembaga SABDA, digunakan untuk tujuan non-komersial. Sumber data: data.sabda.org.</p>
       <p>Lirik lagu: <strong>Gita Bakti (GB)</strong> dan <strong>Kidung Jemaat (KJ)</strong>, bersumber dari kidung.web.id dan alkitab.app; hak cipta milik penerbit dan pencipta masing-masing, disimpan untuk pemakaian pribadi.</p>
-      <p>Seluruh Alkitab dan lirik lagu tersimpan di dalam berkas ini. Aplikasi berjalan tanpa internet dan tidak mengirim data ke mana pun. Tanda dan pengaturan disimpan di perangkat ini.</p>
+      <p>Seluruh Alkitab dan lirik lagu tersimpan di dalam berkas ini. Aplikasi berjalan tanpa internet dan tidak mengirim data ke mana pun. Tanda dan pengaturan disimpan di perangkat ini. Jika dibuka lewat web, tambahkan ke Home Screen lalu buka sekali saat online agar bisa dipakai offline.</p>
     </div>
     <button type="button" class="btn-ghost close-overlay">Selesai</button>
   </div>
@@ -1205,6 +1207,11 @@ function boot(){
   }
   route();
   initialised=true;
+}
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(function(){});
+  });
 }
 boot();
 
