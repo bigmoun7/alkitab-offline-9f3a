@@ -1,4 +1,4 @@
-const CACHE = 'alkitab-ayt-v1';
+const CACHE = 'alkitab-ayt-v2';
 const ASSETS = [
   './',
   './index.html',
